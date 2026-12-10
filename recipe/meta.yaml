@@ -1,6 +1,6 @@
 {% set name = "nagios" %}
-{% set version = "4.5.14" %}
-{% set sha256 = "dce59f306577789c56d2748471d4c3856ecba8572d6b0811cf79f9de2f9afabb" %}
+{% set version = "4.5.15" %}
+{% set sha256 = "05e41aeaa8cf04e2d83ceb7a758ff2c7f83c8ba8261da167cc859bf6ede0ea5c" %}
 
 package:
   name: {{ name|lower }}
@@ -10,6 +10,9 @@ source:
   fn: {{ name }}-{{ version }}.tar.gz
   url: https://github.com/NagiosEnterprises/nagioscore/releases/download/{{ name }}-{{ version }}/{{ name }}-{{ version }}.tar.gz
   sha256: {{ sha256 }}
+  patches:
+    # Generate CGI cookie IDs on macOS and older glibc using OpenSSL.
+    - openssl-cookie-randomness.patch
 
 build:
   number: 0

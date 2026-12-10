@@ -1,0 +1,33 @@
+--- a/cgi/cmd.c
++++ b/cgi/cmd.c
+@@ -19,7 +19,7 @@
+  * Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+  *************************************************************************/
+ 
+-#include <sys/random.h>
++#include <openssl/rand.h>
+ 
+ #include "../include/config.h"
+ #include "../include/common.h"
+@@ -289,8 +289,8 @@
+ 		unsigned long long rand_num;
+ 		char buffer[17];
+ 
+-		if (getrandom(&rand_num, sizeof(rand_num), 0) != sizeof(rand_num)) {
+-				fprintf(stderr, "getrandom failed\n");
++		if (RAND_bytes((unsigned char *)&rand_num, sizeof(rand_num)) != 1) {
++				fprintf(stderr, "RAND_bytes failed\n");
+ 				exit(1);
+ 		}
+ 
+--- a/cgi/Makefile.in
++++ b/cgi/Makefile.in
+@@ -124,7 +124,7 @@
+ 	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $(srcdir)/checksanity.c $(CGILIBS) $(CDATALIBS) $(DDATALIBS) $(LIBS)
+ 
+ cmd.cgi: $(srcdir)/cmd.c $(CGIDEPS) $(CDATADEPS) $(DDATADEPS) extcmd_list.o
+-	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $(srcdir)/cmd.c extcmd_list.o $(CGILIBS) $(CDATALIBS) $(DDATALIBS) $(LIBS)
++	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $(srcdir)/cmd.c extcmd_list.o $(CGILIBS) $(CDATALIBS) $(DDATALIBS) $(LIBS) -lcrypto
+ 
+ config.cgi: $(srcdir)/config.c $(CGIDEPS)
+ 	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $(srcdir)/config.c  $(CGILIBS) $(LIBS)
