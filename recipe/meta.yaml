@@ -10,6 +10,9 @@ source:
   fn: {{ name }}-{{ version }}.tar.gz
   url: https://github.com/NagiosEnterprises/nagioscore/releases/download/{{ name }}-{{ version }}/{{ name }}-{{ version }}.tar.gz
   sha256: {{ sha256 }}
+  patches:
+    # Generate CGI cookie IDs on macOS and older glibc using OpenSSL.
+    - openssl-cookie-randomness.patch
 
 build:
   number: 0
